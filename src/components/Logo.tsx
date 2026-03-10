@@ -7,27 +7,27 @@ interface LogoProps {
 }
 
 /**
- * Renders the logo mark using the uploaded PNG as a CSS mask
- * so the brand cyan→blue gradient shows through the exact shape.
+ * The uploaded logo has a white background + red mark.
+ * Strategy:
+ *   1. invert(1)       → white bg becomes black, red mark becomes cyan
+ *   2. mix-blend-mode:screen → black becomes transparent on the dark site bg
+ *   3. saturate + drop-shadow → vivid cyan colour + neon glow
  */
 const LogoMark = ({ size = 38 }: { size?: number }) => (
-  <div
+  <img
+    src={logoSrc}
+    alt="ElevioBiz"
     style={{
-      width: size,
       height: size,
+      width: "auto",
+      display: "block",
       flexShrink: 0,
-      background: "linear-gradient(135deg, #00e5ff 0%, #2979ff 100%)",
-      WebkitMaskImage: `url(${logoSrc})`,
-      WebkitMaskSize: "contain",
-      WebkitMaskRepeat: "no-repeat",
-      WebkitMaskPosition: "center",
-      maskImage: `url(${logoSrc})`,
-      maskSize: "contain",
-      maskRepeat: "no-repeat",
-      maskPosition: "center",
-      filter: "drop-shadow(0 0 6px rgba(0,229,255,0.55)) drop-shadow(0 0 14px rgba(0,229,255,0.25))",
+      filter:
+        "invert(1) saturate(1.6) hue-rotate(170deg) brightness(1.15) " +
+        "drop-shadow(0 0 6px rgba(0,229,255,0.7)) " +
+        "drop-shadow(0 0 18px rgba(0,229,255,0.35))",
+      mixBlendMode: "screen",
     }}
-    aria-label="ElevioBiz logo"
   />
 );
 
@@ -43,7 +43,9 @@ const Logo = ({
         <span className="text-foreground">Elevio</span>
         <span
           className="bg-clip-text text-transparent"
-          style={{ backgroundImage: "linear-gradient(135deg, #00e5ff, #2979ff)" }}
+          style={{
+            backgroundImage: "linear-gradient(135deg, #00e5ff, #2979ff)",
+          }}
         >
           Biz
         </span>
